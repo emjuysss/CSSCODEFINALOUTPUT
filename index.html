@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffd1dc, #ffb3c6);
+    background-size: 400% 400%;
+    animation: bgMove 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    color: #ff4d6d;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 80%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    text-align: center;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff2e55;
+}
+
+#letter {
+    display: none;
+}
+
+#text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #333;
+    text-align: left;
+    white-space: pre-wrap;
+}
+
+.cursor {
+    display: inline-block;
+    animation: blink 1s infinite;
+    color: #ff4d6d;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* 💖 Heart animation */
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(255, 77, 109, 0.6);
+    font-size: 18px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh) scale(1.4);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔒 PASSWORD -->
+<div class="container" id="lock">
+    <h1>🔒 Enter Password</h1>
+    <input type="password" id="password" placeholder="Password">
+    <br>
+    <button onclick="unlock()">Unlock 💗</button>
+</div>
+
+<!-- 💌 LETTER -->
+<div class="container" id="letter">
+    <h1>💌 Dear You Hehe</h1>
+    <div id="text"></div><span class="cursor">|</span>
+</div>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgm" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 💖 HEARTS -->
+<div class="hearts" id="hearts"></div>
+
+<script>
+const correctPassword = "emjuys";
+
+const message = 
+`I just wanted you let you know I really find you attractive and cute the moment I saw you in person...... It's embarrassing to admit but when I chatted you for the first time my heart was pounding so fast that I can't even stop thinking about it hehe....I guess I really liked you that much
+
+
+I like you... remember nung sinabi ko nakita kita nung inawardan ka nung tr's day? The moment I saw you there I maybe think na love at first sight, haha weird right? I saw your section then hiningi ko soc med mo kay y'know na since nalaman ko classmates kayo. The moment I got home inaantay ko lang iaccept mo friend request ko but it took time na bago mo sya iaccept hehe.
+
+
+But nung inaccept mo friend request ko after a few days I really wanted to chat you pero doesn't have the courage to do it because mahiyain nga me eh. Hanggang sa mag dec na don ako nag kalakas loob ichat ka na talaga eh HAHA. If I'm being honest every conversation we had I always appreciate it because I'm happy that I get to talk with a person like you :)
+
+
+I wanna ask you now can I court you? I'm willing to give you my attention, help you with your problems and everything you can ask for. With or without a chance I'll keep courting you until on a random day you'll feel the same way as me. I want you to know that  I want to pursue you I'll take the risk sa ano man ang mangyari kasi worth it ka. If you're gonna say you're not ready then I'll wait even if it took years for you to be ready I will wait for you no matter how long it takes because you're really worth it.
+
+
+But if pumayag ka na icourt kita I promise to do my best to make you happy and my love for you will never fail. I will understand your busy days, and I swore that I will not be pressuring you because of this confession and 8 won't be affecting your studies. Idk if medyo cringy mga sinabi ko huhuu, first time ko lanh gumawa ng ganitong bagay but I really hope you appreciate this short letter for you. I really like you the day I saw you☺️`;
+
+let index = 0;
+let typingSpeed = 40;
+
+function unlock() {
+    if (document.getElementById("password").value === correctPassword) {
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("letter").style.display = "block";
+        document.getElementById("bgm").play();
+        typeText();
+        startHearts();
+    } else {
+        alert("Wrong password 💔");
+    }
+}
+
+function typeText() {
+    const textEl = document.getElementById("text");
+
+    if (index < message.length) {
+        textEl.innerHTML += message.charAt(index);
+        index++;
+
+        let delay = typingSpeed;
+        if (message.charAt(index - 1) === "." || message.charAt(index - 1) === "\n") {
+            delay = 400;
+        }
+
+        setTimeout(typeText, delay);
+    }
+}
+
+function startHearts() {
+    const container = document.getElementById("hearts");
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 12) + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        container.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+    }, 250);
+}
+</script>
+
+</body>
+</html>
